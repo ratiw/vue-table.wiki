@@ -1,7 +1,7 @@
 # Data Format (JSON)
 The default data format is as follow, but you can always provide
 the path to the `data` and `pagination` in your JSON data structure instead,
-by using `dataPath` and `paginationPath` options.
+by using `data-path` and `pagination-path` properties.
 ```json
 {
 	"links": {
