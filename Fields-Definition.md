@@ -96,4 +96,4 @@ Fields can be defined as simple string array, array of object, or the mix.
 - `callback`
 
 	The name of the callback function to be called to allow any transformation of the value
-	to be displayed. See [Callback](#callback) section for more info.
+	to be displayed. See [Callback](https://github.com/ratiw/vue-table/wiki/Callbacks) section for more info.
