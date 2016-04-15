@@ -76,7 +76,7 @@ or controllers. And if you use `paginate()` function, the result would look some
 	]
 }
 ```
-In this case, you just specify values for `dataPath` and `paginationPath` like so
+In this case, you just specify values for `data-path` and `pagination-path` like so
 ```html
 	<div id="app">
 	    <vuetable
