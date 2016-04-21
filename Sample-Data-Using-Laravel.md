@@ -61,7 +61,7 @@
 	<?php
 
 	Route::get('/api/users', function() {
-		// handle sort option
+            // handle sort option
 	    if (request()->has('sort')) {
 	        list($sortCol, $sortDir) = explode('|', request()->sort);
 	        $query = App\User::orderBy($sortCol, $sortDir);
@@ -69,12 +69,21 @@
 	        $query = App\User::orderBy('id', 'asc');
 	    }
 
+            if ($request->exists('filter')) {
+                $query->where(function($q) use($request) {
+                    $value = "%{$request->filter}%";
+                    $q->where('name', 'like', $value)
+                        ->orWhere('nickname', 'like', $value)
+                        ->orWhere('email', 'like', $value);
+                });
+            }
+
 	    $perPage = request()->has('per_page') ? (int) request()->per_page : null;
 
-		// The headers 'Access-Control-Allow-Origin' and 'Access-Control-Allow-Methods'
-		// are to allow you to call this from any domain (see CORS for more info).
-		// This is for local testing only. You should not do this in production server,
-		// unless you know what it means.
+            // The headers 'Access-Control-Allow-Origin' and 'Access-Control-Allow-Methods'
+            // are to allow you to call this from any domain (see CORS for more info).
+            // This is for local testing only. You should not do this in production server,
+            // unless you know what it means.
 	    return response()->json(
 	    		$query->paginate($perPage)
     		)
