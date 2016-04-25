@@ -68,13 +68,17 @@
 
 - **`vuetable:row-changed`**
 
-	This event will be dispatched up during `vuetable` loops through the data during rendering. This will be useful if you want to do some processing with the data, e.g. summing up the values. The pass-in data item argument is the actual data that `vuetable` received from the server and it is reactived. Which means if you changed its value, the data displayed in the table will also be changed.
+	This event will be dispatched up during `vuetable` loops through the data during rendering. This will be useful if you want to do some processing with the data, e.g. summing up the values.
+> Important!   
+> Please note that you MUST NOT change the pass-in data item or try to update any instance data during this event, or it will cause **"indefinite update loop"**. The only way to work inside this event is to use the variable define outside of Vue.js instance
 
 	*arguments:* The event pass the current data item as the argument.
 
 - **`vuetable:row-clicked`**
 
-	This event will be dispatched up when the user clicked on any column in the row. You can use the pass-in event object to target the DOM element that you want to manipulate.
+	This event will be dispatched up when the user clicked on any column in the row. You can use the pass-in event object to target the DOM element that you want to manipulate. The pass-in data item argument is the actual data that `vuetable` received from the server and it is reactived. Which means if you changed its value, the data displayed in the table will also be changed.
+> Changing the pass-in data in this event will not cause **"indefinite update loop"**  
+> However, the change only affects the current displaying data. It does not change anything on the server side.
 
 	*arguments:* The event pass the current data item and the event object as arguments.
 
@@ -89,4 +93,3 @@
 	`vuetable` to allow it to handle the action.
 
 	*arguments:* This event pass the new `page` number/phrase as the event argument.
-
