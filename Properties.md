@@ -19,6 +19,7 @@ Property | Type | Default | Description
 `loading-class` | String | `loading` | The css class to be applied during the request of data from server.
 `show-pagination` | Boolean | `true` | Tells `vuetable` to display pagination or not.
 `pagination-info-template` | String | `Displaying {from} to {to} of {total} items` | The pagination information to be shown. See [Customize the Pagination Info](https://github.com/ratiw/vue-table/wiki/Customize-the-Pagination-Info).
+`pagination-info-no-template` | String | `No relevant data` | Text to be displayed when the total record of the requested data returned is zero. (The `total` field is zero)
 `pagination-component` | String | `vuetable-pagination` | PaginationInfo component that `vuetable` will use to render the pagination.
 `pagination-class` | String | `ui bottom attached segment grid` | The css class to be applied to the pagination section.
 `pagination-info-class` | String | `left floated left aligned six wide column` | The css class to be applied to the pagination info section.
