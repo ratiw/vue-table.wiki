@@ -15,5 +15,8 @@ You can replace the text with whatever you want or text in *other languagues*. I
         :fields=""
         :sort-order""
         :pagination-info-template="Showing: {from} - {to} out of {total} records"
+        pagination-info-no-data-template="The requested query return no result"
     ></vue-table>
 ```
+
+When the total number of record is zero, `vuetable` will display text defined in `pagination-info-no-data-template` prop, which is default to "No relevant data".
