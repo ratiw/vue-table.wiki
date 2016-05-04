@@ -93,3 +93,12 @@
 	`vuetable` to allow it to handle the action.
 
 	*arguments:* This event pass the new `page` number/phrase as the event argument.
+
+- **`vuetable-pagination:set-options`**
+
+	You can use broadcast this event to pagination component to programmatically set its props from the main Vue instance.
+```javascript
+	this.$broadcast('vuetable-pagination:set-options', { linkClass: 'btn btn-default' })
+```
+
+	*arguments:* This event accepts an object as a argument. The object should have prop name and value that it wants to be set.
