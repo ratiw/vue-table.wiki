@@ -98,6 +98,10 @@ Fields can be defined as simple string array, array of object, or the mix.
 	The name of the callback function to be called to allow any transformation of the value
 	to be displayed. See [Callback](https://github.com/ratiw/vue-table/wiki/Callbacks) section for more info.
 
+- `visible`
+
+	Whether this field should be visible or hidden when rendering the table. 
+
 ### Nested JSON Data
 If the JSON data structure contains nested objects, eg:
 ```json
