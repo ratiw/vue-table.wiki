@@ -54,8 +54,8 @@ The `loading-class` property is optional, if not set, the default class name `lo
 }
 ```
 
-Loader der Using Javascript Events:
-A **`vuetable:loading`** javascript event is fired when the table starts loading data from the server and the **`vuetable:load-success`** event is dispatched when compeletes loading a request from the server. An event handler can then be setup to display a loading indicator using the **`vuetable:loading`** event listner and suppress the loading when **`vuetable:load-success`** is called.
+## Using Javascript Events:
+A **`vuetable:loading`** javascript event is fired when the table starts loading data from the server and the **`vuetable:load-success`** event is dispatched when completes loading a request from the server. An event handler can then be setup to display a loading indicator using the **`vuetable:loading`** event listener and suppress the loading when **`vuetable:load-success`** is called.
 
 **Javascript function setup:**
 
@@ -66,7 +66,7 @@ new Vue({
     methods: { ... },
     events: {
     	/** Start the loader ----------------------------------
-    	 * Dispatched up the parent chainbefore vuetable 
+    	 * Dispatched up the parent chain before vuetable 
     	 * starts to request the data from the server 
     	 */
         'vuetable:loading': function() {
