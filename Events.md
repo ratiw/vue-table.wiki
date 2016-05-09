@@ -1,4 +1,3 @@
-# Events
 `vuetable` uses events to communicate with its parent (Vue.js instance) and its pagination child component. This allows the parent Vue.js instance and pagination component to tap into those events to modify the behavior of `vuetable` with ease. It also exposes some events that allow the main Vue.js instance to control it via those events.
 
 - **`vuetable:action`**
@@ -81,6 +80,22 @@
 > However, the change only affects the current displaying data. It does not change anything on the server side.
 
 	*arguments:* The event pass the current data item and the event object as arguments.
+
+- **`vuetable:set-options`**
+
+	You can use broadcast this event to `vuetable` to programmatically set its props from the main Vue instance.
+    ```javascript
+    new Vue({
+    	ready: function() {
+        	this.$broadcast('vuetable:set-options', {
+            	'tableClass' : "table table-bordered table-striped table-hover",
+            	'ascendingIcon' : "glyphicon glyphicon-chevron-up",
+	            'descendingIcon' : "glyphicon glyphicon-chevron-down"
+    	    })
+    	},
+    })
+    ```
+	*arguments:* This event accepts an object as a argument. The object should have prop name and value that it wants to be set.
 
 - **`vuetable-pagination:change-page`**
 
