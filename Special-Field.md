@@ -98,7 +98,7 @@ Or, you can access it directly if you bind it via `selected-to` prop.
           selectedRow: []   // must be defined as an array
         }
         columns: {
-          '__checkbox:id'  // display checkbox in each row and associate with <id> field
+          '__checkbox:id',  // display checkbox in each row and associate with <id> field
           '__sequence',    // display record sequence number from pagination
         }
     })
