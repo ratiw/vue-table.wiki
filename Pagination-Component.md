@@ -1,7 +1,9 @@
 # Pagination Component
 `vuetable` comes with two `vuetable-pagination` components
-- `vuetable-pagination` (_default_), which is suitable for a small number of pages as
-all the pages will listed out horizontally.
+- `vuetable-pagination` (_default_), which is a sliding pagination. By default, it will render 5 sliding pages and navigation buttons for first page, previous page, next page, and last page. The number of sliding pages will also be even number with the current displayed page being in the center. The number of sliding pages can be configured via `on-each-side` prop and will be calculated using this formula.
+```
+    number of sliding pages = onEachSide * 2 +1
+```
 - `vuetable-pagination-dropdown`, which does not take up much space as all the pages will
 put inside a dropdown for the user to select.
 
