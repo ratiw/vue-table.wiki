@@ -11,8 +11,8 @@ Property | Type | Default | Description
 `per-page` | Number | `10` | The number of data to be requested per page.
 `data-path` | String | `data` | The path into the JSON data structure that `vuetable` will use to refer to the actual data. See [Data Format (JSON)](https://github.com/ratiw/vue-table/wiki/Data-Format-(JSON)).
 `pagination-path` | String | `links.pagination` | The path into the JSON data structure that `vuetable` will use to refer to the pagination information of the return data. See [Data Format (JSON)](https://github.com/ratiw/vue-table/wiki/Data-Format-(JSON)).
-`ascendingIcon` | String | `blue chevron up icon` | The css class(es) that will be rendered as ascending icon on the table column header
-`descendingIcon` | String | `blue chevron down icon` | The css class(es) that will be rendered as descending icon on the table column header
+`ascending-icon` | String | `blue chevron up icon` | The css class(es) that will be rendered as ascending icon on the table column header
+`descending-icon` | String | `blue chevron down icon` | The css class(es) that will be rendered as descending icon on the table column header
 `item-actions` | Array | `[]` | The array of actions to be rendered as button inside special field named `actions`. See [Special Field](https://github.com/ratiw/vue-table/wiki/Special-Field).
 `table-wrapper` | String | `null` | The parent DOM element that uses to wrap `vuetable` where the `loading` image should appear to cover the whole table while requesting data from the server.
 `table-class` | String | `ui blue striped selectable celled stackable attached table` | The css class to be applied to the `table` element that `vuetable` will generate.
@@ -26,3 +26,4 @@ Property | Type | Default | Description
 `pagination-component-class` | String | `right floated right aligned six wide column` | The css class to be applied to the pagination component section.
 `query-params` | Object | `{ sort: 'sort', page: 'page', perPage: 'per_page' }` | The text key to be used as query string that will be sent to the server. See [Sorting, Paging, and Page Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
 `append-params` | Array | `[]` | Additional parameters that `vuetable` should append to the query string when requesting data from the server. See [Appending Other Parameters to the Query String](https://github.com/ratiw/vue-table/wiki/Appending-Other-Parameters-to-the-Query-String)
+`pagination-config` | String | `paginationConfig` | Name of the method to be called automatically by `vuetable` to set pagination options
