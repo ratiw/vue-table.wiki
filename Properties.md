@@ -26,4 +26,6 @@ Property | Type | Default | Description
 `pagination-component-class` | String | `right floated right aligned six wide column` | The css class to be applied to the pagination component section.
 `query-params` | Object | `{ sort: 'sort', page: 'page', perPage: 'per_page' }` | The text key to be used as query string that will be sent to the server. See [Sorting, Paging, and Page Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
 `append-params` | Array | `[]` | Additional parameters that `vuetable` should append to the query string when requesting data from the server. See [Appending Other Parameters to the Query String](https://github.com/ratiw/vue-table/wiki/Appending-Other-Parameters-to-the-Query-String)
+`http-data` | Object | `{}` | Additional data that will be passed through the server during the AJAX call.
+`http-options` | Object | `{}` | Same as `http-data`. See available options in [vue-resource doc](https://github.com/vuejs/vue-resource/blob/master/docs/http.md#options).
 `pagination-config` | String | `paginationConfig` | Name of the method to be called automatically by `vuetable` to set pagination options
