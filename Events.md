@@ -81,6 +81,12 @@
 
 	*arguments:* The event pass the current data item and the event object as arguments.
 
+- **`vuetable:cell-dblclicked`**
+
+	The event will be dispatched up when the user double-clicked on any column that is not a special column. It should basically work like `vuetable:row-clicked` event. The only difference be that the field definition of the given column is also passed in the arguments. You could use this event to trigger other components, as double-clicking the given cell might indicate an intension to do something. See [this example](https://github.com/ratiw/vuetable-example-vueify-bootstrap) to demonstrate calling `vue-editable` for inline editing. 
+
+	*arguments:* The event pass the current data item, field definition of the column, and the event object as arguments.
+
 - **`vuetable:set-options`**
 
 	You can use broadcast this event to `vuetable` to programmatically set its props from the main Vue instance.
@@ -116,4 +122,3 @@
 	this.$broadcast('vuetable-pagination:set-options', { linkClass: 'btn btn-default' }) 
     ```
 	*arguments:* This event accepts an object as a argument. The object should have prop name and value that it wants to be set.
-
