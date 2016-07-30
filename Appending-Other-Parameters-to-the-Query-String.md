@@ -1,4 +1,3 @@
-# Appending Other Parameters to the Query String
 If you have other information that you would like to pass to the server during the request
 of data, you can do so by putting them in the `append-params` property.
 ```html

@@ -1,15 +1,19 @@
-# Sorting, Paging, and Page Sizing of Data
-`vuetable` is just a view handling the display of the data returned from the server.
-It doesn't do any real operation on sorting, paging, or filtering, but using those
-available information to make the view shows appropriate states according to the
-information.
+`vuetable` is a component that helps convert the raw (JSON) data returned from the server
+into a nicely formatted table.
+
+It also handles the interaction with the user and request new data when its display states
+changed without you having to do anything. This includes sorting, paging, and filtering of
+data to be displayed.
+
+Hoever, it doesn't do any real operation on sorting, paging, or filtering, but using the
+available configuration information to make the view shows appropriate states.
 
 `vuetable` will pass through those information via query string to the server for it
-to process.
+to process and returns back the processed JSON data.
 
 For sorting, it will pass `sort=` on the query string. The value of the sort key
 will be constructed from the `sortOrder.sortField` and `sortOrder.direction`, separated
-by `|` character.
+by `|` character. Or, you can override it to suit your backend api requirements.
 
 For paging, `vuetable` will pass `page=` on the query string. The value of the page key
 is from `currentPage` property.

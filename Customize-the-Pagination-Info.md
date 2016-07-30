@@ -1,4 +1,3 @@
-# Customize the Pagination Info
 By default, the pagination information displays the text "Displaying {from} to {to} of {total} items"
 where the information inside the curly bracket get replaced by the pagination information returned
 from the server, which are

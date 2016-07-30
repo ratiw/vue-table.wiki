@@ -1,4 +1,4 @@
-A loading notification can be displayed whilst `vuetable` is waiting for data from a remote server to indicate network activity. Vuetable can toggle a CSS class to your vuetable markup or allow you to execute a javascript function at the start and end of the loading cycle. 
+A loading notification can be displayed whilst `vuetable` is waiting for data from a remote server to indicate network activity. Vuetable can toggle a CSS class to your vuetable markup or allow you to execute a javascript function at the start and end of the loading cycle.
 
 ### Using the CSS "loading" Class:
 Using the vuetable's `table-wrapper` property, we can specify a parent element that wraps the vuetable. A parent wrapper can be specified by setting the optional `wrapper-class` property in the vuetable component. A user-defined CSS class can be set using the `loading-class` property. This class will be applied to this parent element when vuetable starts loading data from a remote server. The loading class will be removed from this parent element upon completion of the network request.
@@ -66,17 +66,17 @@ new Vue({
     methods: { ... },
     events: {
     	/** Start the loader ----------------------------------
-    	 * Dispatched up the parent chain before vuetable 
-    	 * starts to request the data from the server 
+    	 * Dispatched up the parent chain before vuetable
+    	 * starts to request the data from the server
     	 */
         'vuetable:loading': function() {
-            // display your loading notification 
+            // display your loading notification
             // console.log ("load started");
         },
 
        	/** Disable the loader ---------------------------------
     	 * dispatched when vuetable receives response from server.
-    	 * Response from server passed as the event argument 
+    	 * Response from server passed as the event argument
     	 */
         'vuetable:load-success': function(response) {
             // hide loading notification
@@ -86,7 +86,7 @@ new Vue({
 });
 ```
 
-**Documentation:** 
+**Documentation:**
 
 - [Component properties](https://github.com/ratiw/vue-table/wiki/Properties)
 - [Events](https://github.com/ratiw/vue-table/wiki/Events)

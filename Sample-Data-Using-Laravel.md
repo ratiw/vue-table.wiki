@@ -1,4 +1,3 @@
-# Sample Data Using Laravel
 - create a new laravel project. [See here](https://laravel.com/docs/5.2/installation)
 - update the migration for users table in `database/migrations/` path to look like this:
 

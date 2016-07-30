@@ -1,4 +1,3 @@
-# CSS Styling
 Here is the list of predefined class that you can use to style `vuetable`.
 
 - `.vuetable`

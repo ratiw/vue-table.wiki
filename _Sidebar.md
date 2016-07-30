@@ -13,3 +13,4 @@
 * [CSS Styling](https://github.com/ratiw/vue-table/wiki/CSS-Styling)
 * [Using vuetable with Twitter's Bootstrap](https://github.com/ratiw/vue-table/wiki/Using-%60vuetable%60-with-Twitter's-Bootstrap)
 * [Displaying a Loading Animation](https://github.com/ratiw/vue-table/wiki/Loading-Animation)
+* [Extending vuetable Pagination Component](https://github.com/ratiw/vue-table/wiki/Extending-vuetable-pagination-component.md)

@@ -1,7 +1,5 @@
-# Data Format (JSON)
-The default data format is as follow, but you can always provide
-the path to the `data` and `pagination` in your JSON data structure instead,
-by using `data-path` and `pagination-path` properties.
+The default data format which is as follow:
+
 ```json
 {
 	"links": {
@@ -39,6 +37,9 @@ by using `data-path` and `pagination-path` properties.
 	]
 }
 ```
+But you can always provide the path to the `data` and `pagination` in your JSON data structure instead,
+by using `data-path` and `pagination-path` properties.
+
 If you're familiar with [Laravel](https://laravel.com), you would know that Laravel automatically
 convert the query data to JSON format when Eloquent objects are returned from application's routes
 or controllers. And if you use `paginate()` function, the result would look something like this.
