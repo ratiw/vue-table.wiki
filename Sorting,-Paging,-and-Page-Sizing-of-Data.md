@@ -27,3 +27,17 @@ property like so:
 	    ></vuetable>
     </div>
 ```
+
+### Multi-column Sorting
+
+Multi-column sorting state can be enabled by setting `multi-sort` prop value to `true`. Then the user can use
+Alt+Click (Option+Click on mac) to work with multi-column sorting feature. If you would like to use other key
+than the `alt`, use `multi-column-key` prop to specify one of the following value
+- `alt` -- Alt / Option
+- `ctrl` -- Ctrl / Control
+- `meta` -- Window / Command
+- `shift` -- Shift
+
+### Initial Sorting Order
+
+To provide initial sorting order, use `sort-order` prop to specify the default sorting column.

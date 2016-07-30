@@ -1,4 +1,3 @@
-# Fields Definition
 Fields can be defined as simple string array, array of object, or the mix.
 
 - Fields defined as simple array

@@ -1,95 +1,182 @@
 # Events
-`vuetable` uses events to communicate with its parent (Vue.js instance) and its pagination child component. This allows the parent Vue.js instance and pagination component to tap into those events to modify the behavior of `vuetable` with ease. It also exposes some events that allow the main Vue.js instance to control it via those events.
+`vuetable` uses events to communicate with its parent (Vue.js instance) and its pagination child component.
+This allows the parent Vue.js instance and pagination component to tap into those events to modify the behavior
+of `vuetable` with ease. It also exposes some events that allow the main Vue.js instance to control it via those
+events.
 
-- **`vuetable:action`**
+Please note the **type** of event below. The _dispatch_ ones mean `vuetable` itself triggers the events while
+_listen_ means it listens to those events from the current vm.
 
-	This event will be dispatched up the parent chain when the user
-	click on any item action defined in the 'item-actions' property.
+#### # **vuetable:action**
+- Type: _dispatch_
+- Arguments:
+	- `{String} name` -- name of the action defined in `item-actions` prop
+	- `{Object} data` -- the data item of that row.
 
-	*arguments:* The action's `name` and the item data will be passed as the event arguments.
+- Usage:
 
-- **`vuetable:loading`**
+	This event will be triggered when the user click on any item action defined in the 'item-actions' property.
 
-	This event will be dispatched up the parent chain **before** `vuetable` starts
-	to request the data from the server. This is useful for start displaying the loading image.
+---
 
-	*arguments:* This event does not pass any argument.
+#### # **vuetable:loading**
+- Type: _dispatch_
+- Arguments: _none_
 
-- **`vuetable:load-success`**
+- Usage:
 
-	This event will be dispatched up the parent chain *as well as* broadcast down the
-	children chain when `vuetable` has successfully got the data back from the server.
+	This event will be triggered **before** `vuetable` starts to request the data from the server.
+	This is useful for triggering the display of loading image.
 
-	*arguments:*
-	- When `load-success` event is _dispatched_, the table data and pagination will already
-	be set. The whole `response` will be passed as the event argument.
-	- When `load-success` event is _broadcasted_, table pagination info will be
-	passed as the event argument.
+---
 
-- **`vuetable:load-error`**
+#### # **vuetable:load-success**
+- Type: _dispatch_
+- Arguments:
+	- `{Object} response` -- the response returned from the server
 
-	This event will be dispatched up the parent chain *as well as* broadcast down the
-	children chain when `vuetable` has received failed response from the server.
+- Usage:
 
-	*arguments:*
-	- When `load-error` event is _dispatched_ and _broadcasted_, the response from
-	the server will be passed as the event argument.
+	This event will be triggered when the data was successfully loaded from the server.
 
-- **`vuetable:loaded`**
+---
 
-	This event will be dispatched up the parent chain **after** `vuetable` got response
+#### # **vuetable:load-error**
+- Type: _dispatch_
+- Arguments:
+	- `{Object} response` -- the response returned from the server
+
+- Usage:
+
+	This event will be triggered when up the data cannot be retrieved from the server or the server
+	responses with an error.
+
+---
+
+#### # **vuetable:loaded**
+- Type: _dispatch_
+- Arguments: _none_
+
+- Usage:
+
+	This event will be triggered **after** `vuetable` got response
 	back from the server. This event does not indicate whether the request was successful
-	or failed. It just indicates that the request is fnished and it got the response back.
+	or failed. It just indicates that the request is finished and it got the response back.
 
 	This is useful for ending/hiding the loading image.
 
-	*arguments:* This event does not pass any argument.
+---
 
-- **`vuetable:reload`**
+#### # **vuetable:reload**
+- Type: _listen_
+- Arguments: _none_
 
-	Main Vue.js instance can `$broadcast` this event, to force `vuetable` to reload the data from the server
-	using the current parameters. The page number will stay the same.
+- Usage:
 
-	*arguments:* This event does not require any argument.
+	This event will force `vuetable` to reload the data from the server using the current value of parameters.
+	However, the page number will not be reset.
 
-- **`vuetable:refresh`**
+---
 
-	Main Vue.js instance can `$broadcast` this event, to force `vuetable` to reload the data from the server
-	and the page number will be reset to 1. It's the same as using `goto-page` page event to load page 1.
+#### # **vuetable:refresh**
+- Type: _listen_
+- Arguments: _none_
 
-	*arguments:* This event does not require any argument.
+- Usage:
 
-- **`vuetable:goto-page`**
+	This event will force `vuetable` to reload the data from the server and the page number will be reset to 1.
+	It's the same as using `goto-page` page event to load page 1.
 
-	You can programmatically tell `vuetable` to jump to the previous (`prev`), next (`next`), or a specific
-	page number using this event.
+---
 
-	*arguments:* This event requires the page number as an argument. The page number can be any valid page number, and either `prev` for previous page or `next` for next page.
+#### # **vuetable:goto-page**
+- Type: _listen_
+- Arguments:
+	- `{String} page` -- the target page number, `prev`, or `next`
 
-- **`vuetable:row-changed`**
+- Usage:
 
-	This event will be dispatched up during `vuetable` loops through the data during rendering. This will be useful if you want to do some processing with the data, e.g. summing up the values.
-> Important!   
-> Please note that you MUST NOT change the pass-in data item or try to update any instance data during this event, or it will cause **"indefinite update loop"**. The only way to work inside this event is to use the variable define outside of Vue.js instance
+	This event will tell `vuetable` to jump to the previous (`prev`), next (`next`), or a specific
+	page number.
 
-	*arguments:* The event pass the current data item as the argument.
+---
 
-- **`vuetable:row-clicked`**
+#### # **vuetable:row-changed**
+- Type: _dispatch_
+- Arguments:
+	- `{Object} data` -- the currect data item
 
-	This event will be dispatched up when the user clicked on any column in the row. You can use the pass-in event object to target the DOM element that you want to manipulate. The pass-in data item argument is the actual data that `vuetable` received from the server and it is reactived. Which means if you changed its value, the data displayed in the table will also be changed.
-> Changing the pass-in data in this event will not cause **"indefinite update loop"**  
-> However, the change only affects the current displaying data. It does not change anything on the server side.
+- Usage:
 
-	*arguments:* The event pass the current data item and the event object as arguments.
+	This event will be triggered when `vuetable` loops through the data during table row rendering.
+	This will be useful if you want to do some processing with the data, e.g. summing up the values.
 
-- **`vuetable-pagination:change-page`**
+	> Important!
+	> Please note that you MUST NOT change the pass-in data item or try to update any instance data during this event, or it will cause **"indefinite update loop"**. The only way to work inside this event is to use the variable define outside of Vue.js instance
 
-	This event will be dispatched up the chain **from** `vuetable-pagination` component
-	**when** the user click on `vuetable-pagination` component to request for the page change.
+---
 
-	This allows `vuetable` to trigger a new data request from the server.
+#### # **vuetable:row-clicked**
+- Type: _dispatch_
+- Arguments:
+	- `{Object} data` -- the currect data item
+	- `{Object} event` -- the MouseObject event
 
-	If you make a new `vuetable-pagination` component, you must use this event to notify
-	`vuetable` to allow it to handle the action.
+- Usage:
 
-	*arguments:* This event pass the new `page` number/phrase as the event argument.
+	This event will be triggered when the user clicked on any column in the row. You can use the pass-in
+	event object to target the DOM element that you want to manipulate. The pass-in data item argument is the
+	actual data that `vuetable` received from the server and it is reactived. Which means if you changed its
+	value, the data displayed in the table will also be changed.
+
+	> Changing the pass-in data in this event will not cause **"indefinite update loop"**
+	> However, the change only affects the current displaying data. It does not change anything on the server side.
+
+---
+
+#### # **vuetable:cell-clicked** (v.1.2.1)
+- Type: _dispatch_
+- Arguments:
+	- `{Object} data` -- the currect data item
+	- `{Object} field` -- the field object that causes this event
+	- `{Object} event` -- the MouseObject event
+
+- Usage:
+
+	This event will be triggered when a cell in the tabel body has been clicked.
+
+---
+
+#### # **vuetable:cell-dblclicked**
+- Type: _dispatch_
+- Arguments:
+	- `{Object} data` -- the currect data item
+	- `{Object} field` -- the field object that causes this event
+	- `{Object} event` -- the MouseObject event
+
+- Usage:
+
+	This event will be triggered when a cell in the table body has been double-clicked.
+
+---
+
+#### # **vuetable:detail-row-clicked** (v.1.2.0)
+- Type: _dispatch_
+- Arguments:
+	- `{Object} data` -- the currect data item
+	- `{Object} event` -- the MouseObject event
+
+- Usage:
+
+	This event will be triggered when an area of detail row has been clicked.
+
+---
+
+#### # **vuetable-pagination:change-page**
+- Type: _listen_
+- Arguments:
+	- `{String} page` -- the target page number, `prev`, or `next`
+
+- Usage:
+
+	The same as `vuetable:goto-page` event.
