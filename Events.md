@@ -1,4 +1,3 @@
-# Events
 `vuetable` uses events to communicate with its parent (Vue.js instance) and its pagination child component.
 This allows the parent Vue.js instance and pagination component to tap into those events to modify the behavior
 of `vuetable` with ease. It also exposes some events that allow the main Vue.js instance to control it via those
@@ -169,6 +168,29 @@ _listen_ means it listens to those events from the current vm.
 - Usage:
 
 	This event will be triggered when an area of detail row has been clicked.
+
+---
+
+#### # **vuetable:set-options**
+- Type: _listen_
+- Arguments:
+	- `{Object} options` -- object containing prop names and their associated values
+
+- Usage:
+
+	Use this event to programmatically set to `vuetable`'s props from the main Vue instance.
+
+    ```javascript
+    new Vue({
+    	ready: function() {
+        	this.$broadcast('vuetable:set-options', {
+            	'tableClass' : "table table-bordered table-striped table-hover",
+            	'ascendingIcon' : "glyphicon glyphicon-chevron-up",
+	            'descendingIcon' : "glyphicon glyphicon-chevron-down"
+    	    })
+    	},
+    })
+    ```
 
 ---
 
