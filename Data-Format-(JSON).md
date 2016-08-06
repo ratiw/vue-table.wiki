@@ -88,5 +88,5 @@ In this case, you just specify values for `data-path` and `pagination-path` like
 	    ></vuetable>
     </div>
 ```
-This tells `vuetable` that the data is in the path name `data` inside the JSON structure
+This tells `vuetable` that the data is in the path named `data` inside the JSON structure
 returned from the server, and the pagination is in the root of the JSON structure.
