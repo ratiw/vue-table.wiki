@@ -6,7 +6,7 @@ A Vue.js component to automatically request (JSON) data from the server and disp
 * [Fields Definition](https://github.com/ratiw/vue-table/wiki/Fields-Definition)
 * [Special Field](https://github.com/ratiw/vue-table/wiki/Special-Field)
 * [Callbacks](https://github.com/ratiw/vue-table/wiki/Callbacks)
-* [Detail Row](https://raw.githubusercontent.com/wiki/ratiw/vue-table/Detail-Row)
+* [Detail Row](https://github.com/ratiw/vue-table/wiki/Detail-Row)
 * [Events](https://github.com/ratiw/vue-table/wiki/Events)
 * [Data Format (JSON)](https://github.com/ratiw/vue-table/wiki/Data-Format-(JSON))
 * [Sorting, Paging, and Pag Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
