@@ -13,7 +13,8 @@ to process and returns back the processed JSON data.
 
 For sorting, it will pass `sort=` on the query string. The value of the sort key
 will be constructed from the `sortOrder.sortField` and `sortOrder.direction`, separated
-by `|` character. Or, you can override it to suit your backend api requirements.
+by `|` character. Or, you can override it to suit your backend api requirements. Please
+see below section for more info.
 
 For paging, `vuetable` will pass `page=` on the query string. The value of the page key
 is from `currentPage` property.
@@ -45,3 +46,18 @@ than the `alt`, use `multi-column-key` prop to specify one of the following valu
 ### Initial Sorting Order
 
 To provide initial sorting order, use `sort-order` prop to specify the default sorting column.
+
+### Sort Query String
+
+You can override how the sort query string is constructed by defining a method named 'getSortParam()' in your main
+vue instance. When `vuetable` needs to make a request to the server, it will first check if this method is existed
+in its parent. If so, it will call this method, passing `sortOrder` prop to it, and will use whatever returned from
+the method to build the `sort` query string to be sent to the server.
+
+```javascript
+    getSortParam: function(sortOrder) {
+        return sortOrder.map(function(sort) {
+            return (sort.direction === 'desc' ? '+' : '') + sort.field
+        }).join(',')
+    }
+```
