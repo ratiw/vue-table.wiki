@@ -55,6 +55,14 @@ in its parent. If so, it will call this method, passing `sortOrder` prop to it, 
 the method to build the `sort` query string to be sent to the server.
 
 ```javascript
+    // If
+    //      sortOrder = [
+    //          { field: "gender", direction: "desc"},
+    //          { field: "name", direction: "asc"},
+    //      ]
+    // This will return
+    //      '-gender,name'
+    //
     getSortParam: function(sortOrder) {
         return sortOrder.map(function(sort) {
             return (sort.direction === 'desc' ? '+' : '') + sort.field
