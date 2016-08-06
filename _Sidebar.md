@@ -3,7 +3,7 @@
 * [Fields Definition](https://github.com/ratiw/vue-table/wiki/Fields-Definition)
 * [Special Field](https://github.com/ratiw/vue-table/wiki/Special-Field)
 * [Callbacks](https://github.com/ratiw/vue-table/wiki/Callbacks)
-* [Detail Row](https://github.com/ratiw/vue-table/wiki/Detail-Row.md)
+* [Detail Row](https://github.com/ratiw/vue-table/wiki/Detail-Row)
 * [Events](https://github.com/ratiw/vue-table/wiki/Events)
 * [Data Format (JSON)](https://github.com/ratiw/vue-table/wiki/Data-Format-(JSON))
 * [Sorting, Paging, and Pag Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
