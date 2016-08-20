@@ -148,7 +148,7 @@ If the available special fields still do not fit to your need, you can make your
   })
 ```
 
-As you can see from the example above, there is no limit on what you can do here.
+As you can see from the example above, there is no limit on what you can do here. You can see sample code in [`examples`](https://github.com/ratiw/vue-table/tree/master/examples) directory.
 
 Example use cases:
 - Selectively display text based on the value of a specific column
