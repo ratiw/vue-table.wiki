@@ -39,7 +39,7 @@ Property | Type | Default | Description
 `http-options` | Object | `{}` | Same as `http-data`.
 `detail-row` | String | `''` | **Deprecated**. Use `detail-row-callback` instead
 `detail-row-callback` | String | `''` | **Deprecated**. Use `detail-row-component` instead.
-`detail-row-component` | String | `''` | _v1.5.0_ A component name to be used as the content of detail row to be displayed underneath the current row.
+`detail-row-component` | String | `''` | (_v1.5.0_) A component name to be used as the content of detail row to be displayed underneath the current row.
 `detail-row-id` | String | `id` | The colum name of the data to be used as a key to unqiuely identified each data row.
 `detail-row-transition` | String | `''` | The CSS class to apply to detail row during transition.
 `detail-row-class` | String | `vuetable-detail-row` | The CSS class name to be used for the detail row.
