@@ -1,4 +1,4 @@
-At the moment, `vuetable` only has one special field. It might have something more in the future, but special field will always begins with double underscore `__`.
+At the moment, `vuetable` only has a few special field. It might have something more in the future, but special field will always begins with double underscore `__`.
 
 ### __actions
 
