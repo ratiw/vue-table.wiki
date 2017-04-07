@@ -6,7 +6,7 @@
 * [Detail Row](https://github.com/ratiw/vue-table/wiki/Detail-Row)
 * [Events](https://github.com/ratiw/vue-table/wiki/Events)
 * [Data Format (JSON)](https://github.com/ratiw/vue-table/wiki/Data-Format-(JSON))
-* [Sorting, Paging, and Pag Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
+* [Sorting, Paging, and Page Sizing of Data](https://github.com/ratiw/vue-table/wiki/Sorting,-Paging,-and-Page-Sizing-of-Data)
 * [Appending Other Parameters to the Query String](https://github.com/ratiw/vue-table/wiki/Appending-Other-Parameters-to-the-Query-String)
 * [Sample Data Using Laravel](https://github.com/ratiw/vue-table/wiki/Sample-Data-Using-Laravel)
 * [Customize the Pagination Info](https://github.com/ratiw/vue-table/wiki/Customize-the-Pagination-Info)
