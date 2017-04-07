@@ -57,15 +57,15 @@ Fields can be defined as simple string array, array of object, or the mix.
   ]
   ```
 
-	The difference is that if you defined a field as simple. `vuetable` will only display it as is
-	without sorting or transforming options. `vuetable` will convert the simple field definition
-	to field object with only `name` property.
+  The difference is that if you defined a field as simple. `vuetable` will only display it as is
+  without sorting or transforming options. `vuetable` will convert the simple field definition
+  to field object with only `name` property.
 
-	```javascript
-        var columns = ['name']
-        // will be converted to this
-        // var columns = [ { name: 'name' } ]
-	```
+  ```javascript
+  var columns = ['name']
+  // will be converted to this
+  // var columns = [ { name: 'name' } ]
+  ```
 
 #### Field options
 - `name`
@@ -107,44 +107,44 @@ Fields can be defined as simple string array, array of object, or the mix.
 If the JSON data structure contains nested objects, eg:
 ```json
 {
-	"links": {
-		"pagination": {
-			"per_page": 15,
-		}
-	},
-	"data": [
-		{
-			"id": 1,
-			"name": "xxxxxxxxx",
-			"email": "xxx@xxx.xxx",
-			"group_id": 1,
-			"address" {
-				"street_address":"123 abc place",
-				"city":"townsville",
-				"province":"Harbor",
-				"country":"Antegria"
-			}
-		}
-			.
-			.
-			.
-		{
-			"id": 50,
-			"name": "xxxxxxxxx",
-			"email": "xxx@xxx.xxx",
-			"group_id": 3,
-			"address" {
-				"street_address":"456 xyz street",
-				"city":"cityville",
-				"province":"Portia",
-				"country":"Norland"
-			}
-		}
-	]
+  "links": {
+    "pagination": {
+      "per_page": 15,
+    }
+  },
+  "data": [
+    {
+      "id": 1,
+      "name": "xxxxxxxxx",
+      "email": "xxx@xxx.xxx",
+      "group_id": 1,
+      "address" {
+        "street_address":"123 abc place",
+        "city":"townsville",
+        "province":"Harbor",
+        "country":"Antegria"
+      }
+    }
+      .
+      .
+      .
+    {
+      "id": 50,
+      "name": "xxxxxxxxx",
+      "email": "xxx@xxx.xxx",
+      "group_id": 3,
+      "address" {
+        "street_address":"456 xyz street",
+        "city":"cityville",
+        "province":"Portia",
+        "country":"Norland"
+      }
+    }
+  ]
 }
 ```
 In this case, the column names of nested objects can be specified in the following format:
 
-	```javascript
-		var columns = ['name', 'email', 'address.city', 'address.country']
-	```
+  ```javascript
+    var columns = ['name', 'email', 'address.city', 'address.country']
+  ```
