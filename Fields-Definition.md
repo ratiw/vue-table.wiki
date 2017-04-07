@@ -2,37 +2,37 @@ Fields can be defined as simple string array, array of object, or the mix.
 
 - Fields defined as simple array
 
-	```javascript
-		var columns = ['name', 'email', 'birthdate', 'gender']
-	```
+  ```javascript
+  var columns = ['name', 'email', 'birthdate', 'gender']
+  ```
 
 - Fields defined as array of object
-	```javascript
-		var columns = [
-			{
-				name: 'name',
-				sortField: 'name',
-			},
-			{
-				name: 'email',
-				title: 'Email Address'
-			},
-			{
-				name: 'birthdate',
-				sortField: 'birthdate',
-	            titleClass: 'center aligned',
-	            dataClass: 'center aligned',
-	            callback: 'formatDate|D/MM/Y'
-			},
-	        {
-	            name: 'gender',
-	            sortField: 'gender',
-	            titleClass: 'center aligned',
-	            dataClass: 'center aligned',
-	            callback: 'gender'
-	        },
-		]
-	```
+  ```javascript
+  var columns = [
+    {
+      name: 'name',
+      sortField: 'name'
+    },
+    {
+      name: 'email',
+      title: 'Email Address'
+    },
+    {
+      name: 'birthdate',
+      sortField: 'birthdate',
+      titleClass: 'center aligned',
+      dataClass: 'center aligned',
+      callback: 'formatDate|D/MM/Y'
+    },
+    {
+      name: 'gender',
+      sortField: 'gender',
+      titleClass: 'center aligned',
+      dataClass: 'center aligned',
+      callback: 'gender'
+    },
+  ]
+  ```
 
 - Fields defined as array of the mix
 	```javascript
