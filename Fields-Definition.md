@@ -35,25 +35,27 @@ Fields can be defined as simple string array, array of object, or the mix.
   ```
 
 - Fields defined as array of the mix
-	```javascript
-		var columns = [
-			'name',
-			'email',
-			{
-				name: 'birthdate',
-				sortField: 'birthdate',
-	            titleClass: 'center aligned',
-	            dataClass: 'center aligned',
-	            callback: 'formatDate|D/MM/Y'
-			},
-	        {
-	            name: 'gender',
-	            sortField: 'gender',
-	            titleClass: 'center aligned',
-	            dataClass: 'center aligned',
-	            callback: 'gender'
-	        },
-	```
+  ```javascript
+  var columns = [
+    'name',
+    'email',
+    {
+      name: 'birthdate',
+      sortField: 'birthdate',
+      titleClass: 'center aligned',
+      dataClass: 'center aligned',
+      callback: 'formatDate|D/MM/Y'
+    },
+    {
+      name: 'gender',
+      sortField: 'gender',
+      titleClass: 'center aligned',
+      dataClass: 'center aligned',
+      callback: 'gender'
+    },
+    //...
+  ]
+  ```
 
 	The difference is that if you defined a field as simple. `vuetable` will only display it as is
 	without sorting or transforming options. `vuetable` will convert the simple field definition
