@@ -91,7 +91,7 @@ In this case, you just specify values for `data-path` and `pagination-path` like
 This tells `vuetable` that the data is in the path named `data` inside the JSON structure
 returned from the server, and the pagination is in the root of the JSON structure.
 
-#Data Transformation
+## Data Transformation
 
 If the data you're working with is not in the default format of vuetable, you can setup a `transform()` method, which accept response `data` as the argument, to transform it to the format that vuetable can work with.
 
